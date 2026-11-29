@@ -12,9 +12,9 @@ export const DASHBOARD_CARDS_CONFIG = [
     group: 'skills',
     groupLabel: '技能',
     items: [
-      { key: 'totalSkills', label: '技能數量' },
-      { key: 'frontendSkills', label: '前端' },
-      { key: 'backendSkills', label: '後端' },
+      { key: 'totalSkills', label: '總技能數' },
+      { key: 'publicSkills', label: '公共庫' },
+      { key: 'personalSkills', label: '個人庫' },
     ],
   },
   {
@@ -29,8 +29,10 @@ export const DASHBOARD_CHART_CONFIG = [
     key: 'projectStatus',
     label: '專案狀態',
     items: [
-      { status: 'developing', label: '開發中', color: 'bg-sky-500' },
       { status: 'completed', label: '已完成', color: 'bg-green-500' },
+      { status: 'developing', label: '開發中', color: 'bg-sky-500' },
+      { status: 'testing', label: '測試中', color: 'bg-violet-500' },
+      { status: 'maintenance', label: '維護中', color: 'bg-slate-500' },
       { status: 'planning', label: '規劃中', color: 'bg-amber-500' },
     ],
   },

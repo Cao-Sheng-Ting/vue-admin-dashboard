@@ -24,13 +24,15 @@ const dashboardCharts = computed(() => {
 
   const statusChart = statuses && statusStats.length ? {
     ...statuses,
-    items: statuses.items.map(item => {
-      const stats = statusStats.find(i => i.name === item.status)
+    items: statusStats.map(stat => {
+      const config = statuses.items.find(i => i.status === stat.name)
 
       return {
-        ...item,
-        total: stats?.total ?? 0,
-        percentage: stats?.percentage ?? 0
+        status: config?.status ?? stat.name,
+        label: config?.label ?? stat.name,
+        color: config?.color ?? 'bg-slate-400',
+        total: stat?.total ?? 0,
+        percentage: stat?.percentage ?? 0
       }
     })
   } : null
@@ -97,24 +99,9 @@ onMounted(async () => {
       </el-row>
       <el-row :gutter="20">
 
-        <el-col :xs="24" :md="12">
+        <el-col :span="24">
           <el-card class="mb-4">
-            <div v-if="dashboardCharts.skillsChart" class="max-w-2xl">
-              <h4 class="pb-2 text-lg">{{ dashboardCharts.skillsChart.label }}</h4>
-              <div v-for="item in dashboardCharts.skillsChart.items" :key="item.name">
-                <h5>{{ item.name }}</h5>
-                <div class="flex gap-2">
-                  <div class="h-5 rounded-full" :style="{ width: `${item.percentage}%` }" :class="item.color"></div>
-                  <div class="text-emerald-800">{{ `${item.total}` }}</div>
-                </div>
-              </div>
-            </div>
-            <el-empty v-else description="目前沒有專案資料"></el-empty>
-          </el-card>
-        </el-col>
-        <el-col :xs="24" :md="12">
-          <el-card class="mb-4">
-            <div v-if="dashboardCharts.statusChart" class="max-w-2xl flex flex-col gap-1">
+            <div v-if="dashboardCharts.statusChart" class="flex flex-col gap-1">
               <h4 class="pb-2 text-lg">{{ dashboardCharts.statusChart.label }}</h4>
               <div class="flex h-7 rounded-full overflow-hidden">
                 <div v-for="item in dashboardCharts.statusChart.items" :key="item.status"
@@ -126,6 +113,22 @@ onMounted(async () => {
                   :style="{ width: `${item.percentage}%` }" class="flex justify-center text-sm gap-1">
                   <span class="whitespace-nowrap">{{ `${item.label}` }}</span>
                   <span class="text-sky-800">{{ item.total }}</span>
+                </div>
+              </div>
+            </div>
+            <el-empty v-else description="目前沒有專案資料"></el-empty>
+          </el-card>
+        </el-col>
+
+        <el-col :xs="24" :md="12">
+          <el-card class="mb-4">
+            <div v-if="dashboardCharts.skillsChart" class="max-w-2xl">
+              <h4 class="pb-2 text-lg">{{ dashboardCharts.skillsChart.label }}</h4>
+              <div v-for="item in dashboardCharts.skillsChart.items" :key="item.name">
+                <h5>{{ item.name }}</h5>
+                <div class="flex gap-2">
+                  <div class="h-5 rounded-full" :style="{ width: `${item.percentage}%` }" :class="item.color"></div>
+                  <div class="text-emerald-800">{{ `${item.total}` }}</div>
                 </div>
               </div>
             </div>

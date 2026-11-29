@@ -1,8 +1,10 @@
-import type { DisplayGroup } from '@/types/skill'
+import type { TechGroup, DisplayGroup } from '@/types/skill'
 
-export const countSkillTags = (skillGroups: Record<string, DisplayGroup>): number => {
+export const countSkillTags = (
+  skillGroups: Record<string, DisplayGroup | TechGroup> | null,
+): number => {
   if (!skillGroups) return 0
   return Object.values(skillGroups).reduce((sum, group) => {
-    return sum + group.tags.length
+    return sum + (group.tags.length ?? 0)
   }, 0)
 }

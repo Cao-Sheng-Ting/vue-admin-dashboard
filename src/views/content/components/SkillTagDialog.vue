@@ -40,7 +40,7 @@ watch(isVisible, (newVal) => {
   <el-dialog v-model="isVisible" title="選擇技術棧" width="500">
     <el-space direction="vertical" fill class="w-full">
       <el-card v-for="item in skillStore.mergedSkillGroups" :key="item.label">
-        <div class="flex">
+        <div class="flex gap-3">
           <div class="tech-stack-label w-20 shrink-0 flex items-center whitespace-nowrap "><span>{{ item.label }}</span>
           </div>
           <div class="tech-tags flex flex-wrap gap-3">

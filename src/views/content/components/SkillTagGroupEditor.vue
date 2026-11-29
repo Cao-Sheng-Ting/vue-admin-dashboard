@@ -61,7 +61,7 @@ const closeAddTagDialog = () => {
   newTagName.value = ''
 }
 
-// TODO: 新增與編輯共用一個函示，又只靠頁面切換 isEditMode 分辨，編輯模式下按新增 button 就會走錯分之；
+// TODO: 新增與編輯共用一個函式，又只靠頁面切換 isEditMode 分辨，編輯模式下按新增 button 就會走錯分支；
 // 目前先在編輯模式下停用新增按鈕，長期做法應把新增和編輯拆開。
 const openGroupDialog = (group?: DisplayGroup, key?: string) => {
   if (isEditMode.value) {

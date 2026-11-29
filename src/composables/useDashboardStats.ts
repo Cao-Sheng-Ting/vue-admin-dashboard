@@ -38,12 +38,8 @@ export const useDashboardStats = () => {
     completedProjects: projectStore.projectsList.filter((p) => p.status === 'completed').length,
     developingProjects: projectStore.projectsList.filter((p) => p.status === 'developing').length,
     totalSkills: countSkillTags(skillStore.mergedSkillGroups),
-    frontendSkills:
-      Object.values(skillStore.mergedSkillGroups ?? {}).find((group) => group.name === 'frontend')
-        ?.tags.length ?? 0,
-    backendSkills:
-      Object.values(skillStore.mergedSkillGroups ?? {}).find((group) => group.name === 'backend')
-        ?.tags.length ?? 0,
+    publicSkills: countSkillTags(skillStore.defaultSkills),
+    personalSkills: countSkillTags(skillStore.userSkills),
     careerDuration: careerDurationStats.value,
   }))
 
