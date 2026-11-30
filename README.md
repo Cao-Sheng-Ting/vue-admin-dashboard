@@ -56,26 +56,22 @@
 | 修改他人角色（不能改自己）                               | ✅    | ❌     | ❌   | ❌   |
 
 <table>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/04-role-admin-vs-guest.webp" width="480" alt="訪客與 admin 選單比較">
-      <br><sub>左：訪客只有 Dashboard、Content；右：admin 多了 Users（使用者列表、設定）</sub>
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/05-role-edit-permission.webp" width="480" alt="user 與 admin 編輯權限">
-      <br><sub>上：user 點擊專案編輯，提示需要編輯者權限；下：admin 開啟編輯抽屜</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/06-role-admin-user-list.webp" width="480" alt="使用者列表">
-      <br><sub>管理員可修改他人角色，但不能修改自己的角色（游標顯示禁止）</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/09-guest-redirect.gif" width="480" alt="訪客導向登入頁">
-      <br><sub>訪客點擊新增專案，提示需要登入，點擊後導向登入頁</sub>
-    </td>
-  </tr>
+      <p align="center">
+        <img src="docs/screenshots/04-role-admin-vs-guest.webp" width="700" alt="訪客與 admin 選單比較">
+        <br><sub>左：訪客只有 Dashboard、Content；右：admin 多了 Users（使用者列表、設定）</sub>
+      </p>
+      <p align="center">
+        <img src="docs/screenshots/05-role-edit-permission.webp" width="700" alt="user 與 admin 編輯權限">
+        <br><sub>上：user 點擊專案編輯，提示需要編輯者權限；下：admin 開啟編輯抽屜</sub>
+      </p>
+      <p align="center">
+        <img src="docs/screenshots/06-role-admin-user-list.webp" width="700"  alt="使用者列表">
+        <br><sub>管理員可修改他人角色，但不能修改自己的角色（游標顯示禁止）</sub>
+      </p>
+      <p align="center">
+        <img src="docs/screenshots/09-guest-redirect.gif" width="700" alt="訪客導向登入頁">
+        <br><sub>訪客點擊新增專案，提示需要登入，點擊後導向登入頁</sub>
+      </p>
 </table>
 
 ## 技術棧
