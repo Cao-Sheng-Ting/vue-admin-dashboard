@@ -80,8 +80,8 @@ const handleDelete = async (id: string) => {
         </div>
       </template>
       <div class="card-img aspect-video w-full overflow-hidden mb-2 ">
-        <el-image :src="data.imageUrl" :alt="data.title"
-          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        <el-image :src="data.imageUrl" :alt="data.title" fit="contain"
+          class="w-full h-full transition-transform duration-300 group-hover:scale-105">
           <template #error>
             <div class="image-slot flex justify-center items-center w-full h-full text-slate-300">
               <icon-mdi:picture-360-outline class="text-5xl" />
