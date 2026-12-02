@@ -16,21 +16,29 @@ export const useDashboardStats = () => {
   const skillStore = useSkillStore()
   const experienceStore = useExperienceStore()
 
-  const careerDurationStats = computed(() => {
-    let totalDurationYears = 0
-    let totalDurationMonths = 0
+  // 原本 Dashboard 經歷卡片展示工作總年資，但其中有餐飲打工經歷也有正職經歷，
+  // 為避免混淆，先改展示下方 career 筆數
+  // const careerDurationStats = computed(() => {
+  //   let totalDurationYears = 0
+  //   let totalDurationMonths = 0
 
-    if (experienceStore.timelines) {
-      const career = experienceStore.timelines.find((t) => t.type === 'career')
-      if (career) {
-        for (let i = 0; i < career.items.length; i++) {
-          totalDurationYears += career.items[i]?.durationYears || 0
-          totalDurationMonths += career.items[i]?.durationMonths || 0
-        }
-      }
-    }
+  //   if (experienceStore.timelines) {
+  //     const career = experienceStore.timelines.find((t) => t.type === 'career')
+  //     if (career) {
+  //       for (let i = 0; i < career.items.length; i++) {
+  //         totalDurationYears += career.items[i]?.durationYears || 0
+  //         totalDurationMonths += career.items[i]?.durationMonths || 0
+  //       }
+  //     }
+  //   }
 
-    return formatCareerDuration(totalDurationYears, totalDurationMonths)
+  //   return formatCareerDuration(totalDurationYears, totalDurationMonths)
+  // })
+
+  const totalCareers = computed(() => {
+    const careerTimeline = experienceStore.timelines?.find((t) => t.type === 'career')
+
+    return careerTimeline?.items.length
   })
 
   const cardStatsMap = computed(() => ({
@@ -40,7 +48,7 @@ export const useDashboardStats = () => {
     totalSkills: countSkillTags(skillStore.mergedSkillGroups),
     publicSkills: countSkillTags(skillStore.defaultSkills),
     personalSkills: countSkillTags(skillStore.userSkills),
-    careerDuration: careerDurationStats.value,
+    totalCareers: totalCareers.value,
   }))
 
   const chartStatsMap = computed(() => {

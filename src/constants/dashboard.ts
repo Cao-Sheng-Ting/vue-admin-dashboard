@@ -20,7 +20,7 @@ export const DASHBOARD_CARDS_CONFIG = [
   {
     group: 'experiences',
     groupLabel: '經歷',
-    items: [{ key: 'careerDuration', label: '工作年資' }],
+    items: [{ key: 'totalCareers', label: '工作經歷數' }],
   },
 ] as const
 
