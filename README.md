@@ -1,11 +1,12 @@
 # Admin Dashboard 專案與經歷管理後台系統
 
-管理專案、經歷與技能庫並提供角色權限控管，以自身經歷作為資料客製化的後台系統。以 Vue 3 + TypeScript + Firebase 實作。
+以 Vue 3 + TypeScript + Firebase 實作。
+管理專案、經歷與技能庫並提供角色權限控管，以自身經歷作為資料客製化的後台系統。
 
-- **三層權限控管**：三種角色權限（admin、editor、user），前端由路由守衛阻擋頁面，Firestore Security Rules 阻擋寫入。
+- **三層權限控管**：三種角色權限（admin、editor、user），前端由路由守衛阻擋頁面，頁面按鈕判斷控制畫面，後端由 Firestore Security Rules 阻擋寫入。
 - **統一的錯誤處理**：API 層統一拋出 AppError，store 只在更新錯誤狀態時攔截，頁面再統一顯示錯誤訊息。
 - **讀取邊界驗證**：專案與使用者資料自 Firestore 讀回時逐欄驗證，壞資料略過，不拖垮整份列表。
-- **內容管理與統計**：專案與經歷在新增、編輯時，使用的技術從技能庫挑選；專案頁可依技術標籤篩選；儀表板統計專案與經歷數量，以圖表呈現專案使用的技術與狀態。
+- **內容管理與統計**：專案與經歷頁面技術從技能庫挑選；專案頁可搜尋並依狀態、技術標籤篩選；儀表板以自繪比例條呈現專案狀態與使用的技術。
 
 <p align="center">
   <img src="docs/screenshots/01-cover-dashboard.webp" width="800" alt="Dashboard 首頁">
@@ -14,7 +15,7 @@
 
 ## [線上 Demo 入口](https://vue-admin-dashboard-4e553.web.app/auth/login)
 
-> Demo 的管理員帳號為公開使用，所有訪客共用同一份資料，資料與角色可能被他人修改。註冊請使用測試信箱，登入後所有人都讀得到使用者資料（含 email）。
+> Demo 的管理員帳號為公開使用，所有訪客共用同一份資料，資料與角色可能被他人修改。**註冊請使用測試信箱**，登入後所有人都讀得到使用者資料（含 email）。
 
 | 角色            | 登入方式                                    |
 | --------------- | ------------------------------------------- |
@@ -25,22 +26,22 @@
 
 ### 30 秒體驗路線
 
-1. 登入頁點擊「Demo Account」，以管理員身分進入首頁（Dashboard）
-2. 進入 **Content -> Projects**，試著關鍵字搜尋、用「技術棧篩選」找專案，或新增、編輯一筆
-3. 進入 **Content -> Experiences**，點擊兩條時間線內的各個時間段查看內容，並試著新增、編輯、刪除
-4. 進入 **Users -> User List**，查看所有使用者與權限（管理員可修改他人權限，不能改自己）
-5. 右上角登出，改用「訪客模式」進入，Dashboard、Projects、Experiences 只能瀏覽，不可新增、編輯；使用者列表與設定頁不會顯示。
+- 步驟1：登入頁點擊「Demo Account」，以管理員身分進入首頁（Dashboard）
+- 步驟2：進入 **Content -> Projects**，試著關鍵字搜尋、用「技術棧篩選」找專案，或新增、編輯一筆
+- 步驟3：進入 **Content -> Experiences**，點擊兩條時間線內的各個時間段查看內容，並試著新增、編輯、刪除
+- 步驟4：進入 **Users -> User List**，查看所有使用者與權限（管理員可修改他人權限，不能改自己）
+- 步驟5：右上角登出，改用「訪客模式」進入，Dashboard、Projects、Experiences 只能瀏覽，不可新增、編輯；使用者列表與設定頁不會顯示。
 
 <table>
   <tr>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/02-demo-projects-filter.webp" width="480" alt="專案搜尋與技術棧篩選">
-      <br><sub>步驟 2：① 關鍵字搜尋　② 技術棧篩選（可複選）<br>③ 已選條件，可個別移除　④ 符合條件的專案（共 4 筆，篩選後 1 筆）</sub>
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/03-demo-experiences-timeline.webp" width="480" alt="經歷時間線">
-      <br><sub>步驟 3：點擊時間段查看使用技術與核心亮點，可編輯、刪除</sub>
-    </td>
+      <p align="center">
+        <img src="docs/screenshots/02-demo-projects-filter.webp" width="700" alt="專案搜尋與技術棧篩選">
+        <br><sub>步驟 2：① 關鍵字搜尋　② 技術棧篩選（可複選）<br>③ 已選條件，可個別移除　④ 符合條件的專案（共 4 筆，篩選後 1 筆）</sub>
+      </p>
+      <p align="center">
+        <img src="docs/screenshots/03-demo-experiences-timeline.webp" width="700" alt="經歷時間線">
+        <br><sub>步驟 3：點擊時間段查看使用技術與核心亮點，可編輯、刪除</sub>
+      </p>
   </tr>
 </table>
 
